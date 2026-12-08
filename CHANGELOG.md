@@ -4,6 +4,15 @@ Newest first. Dates are when the version was built.
 
 ## 8 Dec 2026
 
+**v0.1.159**
+- **Counter for players whose auto peek waits for you to jump.** If someone keeps moving out at the same delay after your jumps, AI Peek marks them as reactive. The next time they start moving after your jump, it peeks them right away, without waiting for a second look or for their swing to settle.
+
+**v0.1.158**
+- **Manual AA freestanding picks the side the enemy can't see by stepping out.** When your head was covered on both sides, it went toward the nearest wall beside you, which at a doorway is the door frame right next to the opening. Now it checks where the enemy can move to and keeps your head on the side he wouldn't see from there.
+
+**v0.1.157**
+- Debug log: when you jump, it notes which enemies were standing still and logs anyone who starts moving within 0.6 s, with how long it took and how often that player has done it. It's for checking whether someone's auto peek waits for you to move first. It doesn't change peeking.
+
 **v0.1.156**
 - **The Bug report log now saves its own file.** No launch options needed anymore: tick "Bug report log", and the last 1500 lines are saved to `game\csgo\fatality\resource\<number>\aipeek_bugreport`. It's saved at every round start and every 20 s or so when no peek is running, and it's still there after you restart the game.
 
