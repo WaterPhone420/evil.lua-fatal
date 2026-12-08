@@ -4,6 +4,9 @@ Newest first. Dates are when the version was built.
 
 ## 7 Dec 2026
 
+**v0.1.153**
+- **Peeks enemies the damage check wrongly read as 0.** The clipped re-check in v0.1.152 didn't help: every 0 stayed 0, even on heads the ragebot then hit for 286. When the line from the peek spot reaches the enemy with nothing in the way, AI Peek now works out the damage from the gun's own stats instead of trusting the 0.
+
 **v0.1.152**
 - **Damage checks no longer read 0 on clear shots.** About half the low-damage readings were exactly 0, even with a clear line to the enemy's head, so real headshots were skipped. A reading of 0 is now checked again with the bullet simulation clipped to the player's hitboxes, and the real damage is used.
 
