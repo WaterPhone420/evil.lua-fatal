@@ -4,6 +4,12 @@ Newest first. Dates are when the version was built.
 
 ## 7 Dec 2026
 
+**v0.1.155**
+- **Peeks a moving enemy as soon as the shot opens.** It used to wait one more scan to make sure the shot was still there, which lost brief shots (one cost a 71-damage shot in the open). Enemies swinging back and forth still get the extra check.
+
+**v0.1.154**
+- **Manual AA freestanding no longer flips your head out.** When both sides were covered, it picked the side with the nearer wall, and moving around made it switch back and forth. Now it keeps the side it picked until the enemy can actually see one side.
+
 **v0.1.153**
 - **Peeks enemies the damage check wrongly read as 0.** The clipped re-check in v0.1.152 didn't help: every 0 stayed 0, even on heads the ragebot then hit for 286. When the line from the peek spot reaches the enemy with nothing in the way, AI Peek now works out the damage from the gun's own stats instead of trusting the 0.
 
