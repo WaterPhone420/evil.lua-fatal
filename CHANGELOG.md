@@ -4,6 +4,9 @@ Newest first. Dates are when the version was built.
 
 ## 7 Dec 2026
 
+**v0.1.152**
+- **Damage checks no longer read 0 on clear shots.** About half the low-damage readings were exactly 0, even with a clear line to the enemy's head, so real headshots were skipped. A reading of 0 is now checked again with the bullet simulation clipped to the player's hitboxes, and the real damage is used.
+
 **v0.1.151**
 - **Manual AA freestanding comes on as soon as you hold the key.** Behind full cover, both sides of your head were hidden from the enemy, so it couldn't pick a side and waited for the peek. Now it puts your head toward the nearer wall beside you.
 
