@@ -2,7 +2,64 @@
 
 Newest first. Dates are when the version was built.
 
+## 7 Dec 2026
+
+**v0.1.149**
+- **Fixed: the punish window never worked.** After an enemy's scout shot, AI Peek is meant to peek him right away while his bolt cycles. It never matched the shot to the right player, so it waited and ran the bait checks instead. It now finds the shooter correctly.
+
+**v0.1.148**
+- **Rebuilt how baiting is detected.** The old check could only see network jitter, never a real turn-around, so it held back peeks on fast players and still let real swingers through. It now follows each enemy's actual movement and only counts a turn-around a real player could make. Jumpy network data is ignored.
+- Debug log: when a spot that sees an enemy measures 0 damage, the log says what the line hit.
+
+**v0.1.147**
+- **Fast runners aren't mistaken for baiters anymore.** When a runner's position jumped back once because of network lag, it counted as him turning around. That marked him as baiting, and peeks on him were held back. Now a turn-around only counts if he was really going the other way before it. Real baits still count.
+- Debug log: the target list no longer repeats every second when someone has an animated name.
+
+**v0.1.146**
+- Debug log fixes:
+  - A hit now shows the time since the enemy's previous shot, so a double tap reads correctly.
+  - Only peeks from the last 5 s are mentioned.
+  - Self or world damage is named as such.
+  - Kills during an AI peek are logged as kills. They used to show as "target gone".
+
+**v0.1.145**
+- Debug log: every hit you take and every death, with who, how much, from how far, whether he could see you, and what AI Peek was doing at that moment.
+
+**v0.1.144**
+- An enemy's speed is now measured along the path he actually moves, not as a straight line, so air-strafing bhoppers on a curve aren't read as slower than they are.
+- Where he'll be is still worked out from his overall movement, as before.
+
+**v0.1.143**
+- **Shorter peeks first.** Any shot that meets the minimum damage counts as good enough, so the closest spot with such a shot wins. Less distance means less time in the open, especially when the peek gets no shot.
+- "Prefer covered peek side" is a tiebreak between equal spots again.
+
+**v0.1.142**
+- With the scout, AI Peek never peeks for less than the ragebot's own minimum damage, so it can't go out for a shot the ragebot won't take.
+- The double-tap wait is now 0.2 s, set from measured double-tap timings.
+
+**v0.1.141**
+- **The punish window waits out the enemy's double tap.** It opens after his second shot, or 0.35 s after a single shot if no second one follows.
+- Enemy shots are logged with the time between them.
+
+**v0.1.140**
+- **Punish window.** Right after an enemy fires a scout or AWP, his bolt is cycling and he can't shoot back. AI Peek scans on the next tick and peeks him straight away, without the bait checks.
+- **Debug lines for the backtrack question:** the server's lag-compensation limit, and how long each enemy stayed visible from a peek spot.
+
 ## 6 Dec 2026
+
+**v0.1.139**
+- **Watch check.** Between full scans, it re-checks the spots the last scan tested (about 8 traces per tick). When one of them starts to see an enemy, the full scan runs on that same tick.
+- **Benchmark:** a shot that opens on a still enemy is now acted on the same tick (was up to 3 ticks late, 1.5 on average). Fast runners are also acted on the same tick (was up to 1).
+- Every decision still comes from the full scan with all its checks. The bait check still waits the full 4 ticks.
+
+**v0.1.138**
+- Fixed the per-peek latency measurement: each repeat peek is now measured on its own.
+- First in-game numbers: the jump or move goes out on the same tick as the decision, and a full scan costs about 2–3 ms.
+
+**v0.1.137**
+- **Performance and latency measurement.** A repeatable benchmark measures reaction delay in ticks against a zero-delay reference, with average, p95, p99 and worst case.
+- **In-game debug lines** for each peek's delay, plus a summary every 10 s of work per scan and frame times.
+- How it plays is unchanged.
 
 **v0.1.136**
 - **Bait reads have to hold.** An enemy only counts as stopped or turned around if he still is 3 ticks later. One frozen or jittery network update can no longer mark him as baiting or edging. That used to block every peek, mostly in 1v1s.
