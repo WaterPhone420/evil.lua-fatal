@@ -2,6 +2,11 @@
 
 Newest first. Dates are when the version was built.
 
+## 8 Dec 2026
+
+**v0.1.156**
+- **The Bug report log now saves its own file.** No launch options needed anymore: tick "Bug report log", and the last 1500 lines are saved to `game\csgo\fatality\resource\<number>\aipeek_bugreport`. It's saved at every round start and every 20 s or so when no peek is running, and it's still there after you restart the game.
+
 ## 7 Dec 2026
 
 **v0.1.155**
