@@ -4,6 +4,9 @@ Newest first. Dates are when the version was built.
 
 ## 8 Dec 2026
 
+**v0.1.160**
+- **Leads running enemies.** AI Peek now starts the jump before a running enemy comes out from cover, so it arrives as he shows instead of about 0.15 s after. Before, only players moving 1200+ u/s were led. Shift-walkers and ordinary bunny-hop speeds still aren't.
+
 **v0.1.159**
 - **Counter for players whose auto peek waits for you to jump.** If someone keeps moving out at the same delay after your jumps, AI Peek marks them as reactive. The next time they start moving after your jump, it peeks them right away, without waiting for a second look or for their swing to settle.
 
