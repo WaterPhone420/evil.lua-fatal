@@ -4,6 +4,9 @@ Newest first. Dates are when the version was built.
 
 ## 7 Dec 2026
 
+**v0.1.151**
+- **Manual AA freestanding comes on as soon as you hold the key.** Behind full cover, both sides of your head were hidden from the enemy, so it couldn't pick a side and waited for the peek. Now it puts your head toward the nearer wall beside you.
+
 **v0.1.150**
 - **Bug report log:** a new switch in the AI Peek tab, off by default. With it on and CS2 started with `-condebug`, everything AI Peek sees and decides is saved to `game\csgo\console.log`, ready to send with a bug report. Every line carries the version.
 
