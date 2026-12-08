@@ -4,6 +4,9 @@ Newest first. Dates are when the version was built.
 
 ## 7 Dec 2026
 
+**v0.1.150**
+- **Bug report log:** a new switch in the AI Peek tab, off by default. With it on and CS2 started with `-condebug`, everything AI Peek sees and decides is saved to `game\csgo\console.log`, ready to send with a bug report. Every line carries the version.
+
 **v0.1.149**
 - **Fixed: the punish window never worked.** After an enemy's scout shot, AI Peek is meant to peek him right away while his bolt cycles. It never matched the shot to the right player, so it waited and ran the bait checks instead. It now finds the shooter correctly.
 
