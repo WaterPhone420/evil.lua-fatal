@@ -2,7 +2,52 @@
 
 Newest first. Dates are when the version was built.
 
+## 11 Dec 2026
+
+**v0.1.173**
+- **No longer skips jump peeks it could have taken.** Before each jump, AI Peek simulates the jump to check that a shot will open. The simulation had the jump going straight out the whole way, but the real jump turns back at its spot and is still rising on the way back, which is often where the shot opens. So it could decide "no shot" and skip a peek on an enemy standing in the open. The simulation now follows the real path: out to the spot, then back.
+
+**v0.1.172**
+- **Keeps looking after a peek that didn't shoot.** With "Repeat while held" off, AI Peek used to stop after every peek until you let go of the key, even when the peek didn't fire. Now, if a peek ends without a shot, it goes straight back to looking while you hold the key. After a peek that did shoot, "Repeat while held" still decides.
+
+**v0.1.171**
+- **Back to checking every 4th command.** Checking every 2nd command (v0.1.170) made about one frame in four or five slower and felt like hesitation, so it is undone.
+
+**v0.1.170**
+- **Checks for a shot twice as often.** AI Peek now looks every 2nd command instead of every 4th, so an enemy who comes into view is noticed up to about 30 ms sooner. Each check costs about 3 ms on the frame it runs in, which happens on roughly 8% of frames. The wait that makes sure a shot is still there a moment later (about 60 ms) is unchanged.
+
+**v0.1.169**
+- **Walking enemies are no longer treated as swinging.** A change of direction counted as a bait even at walking speed, so an enemy just walking or jiggling back and forth could be marked as edging. That limited him to measured shots and made AI Peek wait on every open shot at him. Now a turn only counts if he was moving faster than walking speed (150 u/s) just before it.
+
+## 10 Dec 2026
+
+**v0.1.168**
+- **Freestanding checks every nearby enemy, not just the closest one.** It used to pick your head side from the nearest enemy only. If he couldn't see either side, it fell back to tucking your head against the nearest wall, even when another enemy could see that side. Now the 4 nearest enemies are all checked, including where a moving enemy will be a moment later, and your head goes to the side fewer of them can see.
+
+## 9 Dec 2026
+
+**v0.1.167**
+- **Led jump peeks are checked by the simulation too.** When AI Peek jumps to meet an enemy where he is about to be, it now plays out the jump against where he will be at each tick. If there is no shot anywhere along it, it does not jump. Before, those jumps skipped the check, and a strafing enemy could catch you on the way down.
+
 ## 8 Dec 2026
+
+**v0.1.166**
+- **Fixed: freestanding could get stuck on one side.** If the game closed while AI Peek had a manual override on, the override stayed on, and AI Peek then took it for yours and left it alone, so your head never changed sides. AI Peek now remembers which override it turned on and switches it off at the next load. Overrides you turn on yourself are still left alone.
+
+**v0.1.165**
+- **Jump peeks use the simulation.** Before jumping, AI Peek plays out the jump. If there's no shot anywhere along it, it doesn't jump. If the shot appears partway out, it stays out a few ticks past that so the ragebot can fire, instead of turning back right before the shot. It only does this once it knows how your jumps move on that server.
+
+**v0.1.164**
+- Debug log: the shot traces now tell apart ticks where the server wasn't sending you an enemy's position (hidden behind walls) from ticks where his updates were held back (fake lag).
+
+**v0.1.163**
+- **The peek simulation learns how far your jumps actually go.** This server lets you build speed in the air very fast, so the stock math said a jump peek gets about 5u out by tick 12 when you really get about 64u. The simulation now starts from your measured jumps and keeps learning from every jump peek, remembered across restarts. It's still in test mode and doesn't make decisions yet.
+
+**v0.1.162**
+- **Peek simulation, test phase.** On every peek AI Peek now plays out your own jump or walk tick by tick, using the server's movement settings, and checks for a shot from each tick. It logs that next to your real path so it can be checked before it makes any decisions. Two new sliders set how many ticks it simulates: Jump sim ticks and Walk sim ticks.
+
+**v0.1.161**
+- Debug log: whenever an enemy within range fires, the log shows how he moved over the last 0.75 s, tick by tick, including ticks where the game got no new position for him (fake lag). It's for working out how some auto peeks get there so fast. It doesn't change peeking.
 
 **v0.1.160**
 - **Leads running enemies.** AI Peek now starts the jump before a running enemy comes out from cover, so it arrives as he shows instead of about 0.15 s after. Before, only players moving 1200+ u/s were led. Shift-walkers and ordinary bunny-hop speeds still aren't.
