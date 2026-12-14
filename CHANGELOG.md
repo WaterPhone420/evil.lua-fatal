@@ -2,6 +2,47 @@
 
 Newest first. Dates are when the version was built.
 
+## 14 Dec 2026
+
+**v0.1.185**
+- **Doesn't let crossing enemies go.** Before a jump peek, AI Peek simulates the jump and used to cancel it when the simulation found no shot along the way, even though the scan could see the enemy from the spot. That let people cross and swing on you unanswered. Now an enemy who is moving (crossing or swinging) or within 400u is always peeked when the scan sees him. The simulation can still cancel jumps at far, standing enemies, where a jump without a shot would only expose you.
+
+## 13 Dec 2026
+
+**v0.1.184**
+- **Leads bunny-hoppers.** Enemies hopping out at high speed, for example jumping out of Palace, are now predicted, so the peek starts before they show. A hopper who stopped or turned back in the last 3 seconds is not led, so a fake doesn't pull you out.
+
+**v0.1.183**
+- **Peeks through the boxes.** Behind some boxes the damage check read 0 even though the ragebot shoots straight through them, so AI Peek let enemies walk past. Those spots now count as unmeasured and get peeked like other unmeasured spots.
+
+**v0.1.182**
+- **No more flying out after the shot.** In a jump peek, AI Peek now heads back as soon as the first shot is fired. Before, with double tap on, it kept pushing out for a moment waiting for the second shot, and autostrafe turned that into a lot of speed. It also heads back if a jump gets knocked off course and ends up well past the planned distance.
+
+**v0.1.181**
+- **Short, fast peeks first.** Jump peeks where the shot only opens late, after about 190 ms in the air, are skipped. By then you are far out in the open, and those peeks got a shot far less often. Shorter spots are also preferred more strongly than before.
+
+**v0.1.180**
+- **Max peek distance is now a hard limit.** With peek assist on, a jump peek kept drifting past its spot before coming back. An 80u peek ended about 120u out. AI Peek now only picks jump spots where the spot plus that drift stays within Max peek distance, and it learns the drift from your own peeks.
+
+**v0.1.179**
+- **No more repeat peeks on a guessed shot.** When the game's damage check says 0 but nothing seems to be in the way, AI Peek guesses the damage from the gun's stats. Sometimes the 0 was right (something only bullets collide with), so it jumped out, the ragebot didn't shoot, and it jumped out again. Now, once a guessed shot leads to a peek with no shot, AI Peek stops guessing from that spot for 5 minutes.
+
+**v0.1.178**
+- **Jump peeks with every gun on nospread servers.** Jump peeks were only offered with the SSG 08, the one gun that is accurate in the air. On nospread every gun is, so pistols, rifles and the AWP now jump peek too (not the Zeus). Without nospread it is still scout only.
+
+**v0.1.177**
+- **Freestanding puts your head on the right side.** The manual override left/right was the wrong way round: "override left" puts the head on the left, and AI Peek had assumed the opposite. It now uses the override on the side your head should go, and keeps your head away from the direction of a peek. Keep "Manual AA: flip side" off.
+
+**v0.1.176**
+- **Freestanding follows the enemy you're looking at.** It used to work out the safe side from the nearest enemy. When that enemy was behind a wall and couldn't see you, it could still decide the side and push your head out toward the enemy you were actually fighting. Now the enemy nearest your crosshair decides, using the walls between you and him. Other enemies only matter when he can't tell either side apart, and an enemy behind a wall that can't see you no longer has a say.
+
+**v0.1.175**
+- **Jump peeks reach their spot again.** v0.1.174 turned back a little before the spot, expecting your speed to carry you the rest of the way. At normal peek distances it didn't: every early turn stopped short of the spot and none of them got a shot, including one on an enemy crossing in the open. The early turn is removed. Jumps go all the way to the spot before coming back, as before v0.1.174.
+
+**v0.1.174**
+- **Far jump peeks stop at the spot instead of flying past it.** With peek assist on, the way back from a jump presses no keys and lets peek assist swing you around. At the speed a long jump has built up, you kept going about 40u past the spot (an 80u peek ended up 120u out) before coming back. AI Peek now starts the way back a little before the spot, so your speed carries you to the spot and no further. It also measures each return and adjusts when to turn.
+- **Both enemies get checked when they're far away.** AI Peek checks the two nearest enemies, nearest first, but the nearer one could use up all the checks every time, so the other one was never looked at. When both are 800u or more away, they now take turns going first. A closer enemy still always goes first.
+
 ## 11 Dec 2026
 
 **v0.1.173**
